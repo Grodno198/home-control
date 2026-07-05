@@ -1,0 +1,25 @@
+{
+    "configurations": [
+        {
+            "name": "STM32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/libstm32/CMSIS/Include",
+                "${workspaceFolder}/libstm32/CMSIS/Device/STM32F10x/Include",
+                "${workspaceFolder}/libstm32/STM32F10x_StdPeriph_Driver/inc",
+                "${workspaceFolder}/libstm32/libc"
+            ],
+            "defines": [
+                "STM32F10X_HD=1",
+                "USE_STDPERIPH_DRIVER=1",
+                "__thumb2__=1",
+                "DEBUG_LOG=1"
+            ],
+            "compilerPath": "/usr/bin/arm-none-eabi-gcc",
+            "cStandard": "c11",
+            "intelliSenseMode": "gcc-arm",
+            "configurationProvider": "ms-vscode.makefile-tools"
+        }
+    ],
+    "version": 4
+}

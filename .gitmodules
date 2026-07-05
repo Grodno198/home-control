@@ -1,0 +1,3 @@
+[submodule "libstm32"]
+	path = libstm32
+	url = ssh://git@git.gutor.by:60022/fw/libstm32.git

@@ -1,0 +1,50 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "My Debug",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/output.elf",  // Лучше полный путь
+            "request": "launch",
+            "type": "cortex-debug",
+            "runToEntryPoint": "main",
+            "servertype": "openocd",
+            "showDevDebugOutput": "parsed",
+            "searchDir": [
+                "/usr/share/openocd/scripts/"
+            ],
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f1x_cs_gd.cfg" // new at /usr/share/openocd/scripts/target
+            ],
+            //"serverArguments": [ "-c", "set CPUTAPID 0" ],
+            //"serverArguments": [ "-c", "set CPUTAPID 0x2ba01477" ],
+            //"targetId": "0x2ba01477"
+        },
+        {
+            "name": "My Build and Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/output.elf",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "arm-none-eabi-gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "build-debug",
+            "miDebuggerServerAddress": "localhost:3333", // для OpenOCD
+            "debugServerPath": "openocd",
+            "debugServerArgs": "-f interface/stlink.cfg -f target/stm32f1x.cfg",
+            "serverStarted": "Info\\ :\\ Waiting\\ for\\ connection\\ on\\ port\\ 3333"
+        }
+    ]
+}
